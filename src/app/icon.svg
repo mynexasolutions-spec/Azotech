@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bgBadge" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#EEF3FA" />
+    </linearGradient>
+    <linearGradient id="navyA" x1="16" y1="10" x2="48" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1B4374" />
+      <stop offset="55%" stop-color="#0F2B4D" />
+      <stop offset="100%" stop-color="#081A33" />
+    </linearGradient>
+    <linearGradient id="goldArc" x1="10" y1="48" x2="54" y2="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6D57A" />
+      <stop offset="50%" stop-color="#D69F2C" />
+      <stop offset="100%" stop-color="#A97515" />
+    </linearGradient>
+  </defs>
+
+  <!-- Crisp Light Badge so the Icon Pops on Dark & Light Browser Tabs -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#bgBadge)" stroke="#C8922B" stroke-width="2.5" />
+
+  <!-- Subtle Silver Left Edge -->
+  <path d="M28.5 11L11.5 48H17.5L32 16L28.5 11Z" fill="#CBD5E1" />
+
+  <!-- Bold Royal Navy "A" -->
+  <path d="M32 10L14 48H22L32 25.5L42 48H50L32 10Z" fill="url(#navyA)" />
+
+  <!-- Sweeping Metallic Gold Swoosh -->
+  <path d="M10 47.5C19 37 29.5 30 44 28C36 32.5 27 38.5 19.5 48.5L10 47.5Z" fill="url(#goldArc)" />
+  <path d="M24 38.5C31 35 39 34 48.5 37.5L52 48H43L39.5 40.5C35 39.8 29.5 40 24 38.5Z" fill="url(#goldArc)" />
+</svg>

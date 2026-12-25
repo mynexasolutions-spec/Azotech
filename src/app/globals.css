@@ -2,25 +2,91 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #0f2b4d;
+  --surface-pearl: #f7f9fc;
+  --surface-steel: #eef2f7;
+  --navy: #0f2b4d;
+  --navy-muted: #1e426d;
+  --gold: #c8922b;
+  --gold-light: #e4b858;
+  --silver-border: #dbe3ee;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: "Segoe UI", "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Consolas", ui-monospace, monospace;
+  --text-xs: 0.875rem;
+  --text-xs--line-height: 1.35;
+  --text-sm: 1rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1.125rem;
+  --text-base--line-height: 1.6;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.55;
+  --text-xl: 1.4375rem;
+  --text-xl--line-height: 1.45;
+  --text-2xl: 1.75rem;
+  --text-2xl--line-height: 1.3;
+  --text-3xl: 2.125rem;
+  --text-3xl--line-height: 1.22;
+  --text-4xl: 2.5rem;
+  --text-4xl--line-height: 1.15;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+  overflow-x: clip;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #ffffff;
+  color: #1e293b;
+  font-family: "Segoe UI", "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  overflow-x: clip;
+}
+
+@media (max-width: 639px) {
+  :root {
+    --text-xs: 0.8125rem;
+    --text-sm: 0.9375rem;
+    --text-base: 1rem;
+    --text-lg: 1.125rem;
+    --text-xl: 1.25rem;
+    --text-2xl: 1.5rem;
+    --text-3xl: 1.75rem;
+    --text-4xl: 2rem;
+  }
+}
+
+/* Subtle metallic silver hairline & shimmer utilities */
+.metallic-gold-btn {
+  background: linear-gradient(135deg, #d9a741 0%, #c8922b 55%, #b57e1b 100%);
+  box-shadow: 0 4px 14px rgba(200, 146, 43, 0.25);
+}
+
+.metallic-gold-btn:hover {
+  background: linear-gradient(135deg, #e3b450 0%, #d29c34 55%, #be8620 100%);
+  box-shadow: 0 6px 18px rgba(200, 146, 43, 0.34);
+}
+
+.steel-card {
+  background: #ffffff;
+  border: 1px solid #dbe3ee;
+  box-shadow: 0 2px 10px rgba(15, 43, 77, 0.04);
+}
+
+.steel-card:hover {
+  border-color: #c8922b;
+  box-shadow: 0 12px 28px rgba(15, 43, 77, 0.08);
+}
+
+.pearl-grid-bg {
+  background-color: #f8fafd;
+  background-image:
+    linear-gradient(to right, rgba(15, 43, 77, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 43, 77, 0.035) 1px, transparent 1px);
+  background-size: 36px 36px;
 }
