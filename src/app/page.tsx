@@ -58,10 +58,10 @@ export default function HomePage() {
       <section className="relative overflow-hidden bg-white border-b border-[#DBE3EE]">
         <div className="relative lg:min-h-[520px] flex flex-col lg:flex-row items-stretch">
           {/* Desktop Full-Bleed Right Industrial Photo */}
-          <div className="hidden lg:block absolute inset-y-0 right-0 w-[66%] bg-[#EDF2F7]">
+          <div className="hidden lg:block absolute inset-y-0 right-0 w-[66%] bg-[#6C9FD0]">
             <Image
-              src="/images/hero-industrial.jpg"
-              alt="Azotech Alloys Industrial Refinery, Flanges, Elbows, Plates, Fasteners and Seamless Pipes"
+              src="/images/hero-engineer.jpg"
+              alt="Azotech Alloys Industrial Engineering, Refinery and Process Equipment Solutions"
               fill
               priority
               sizes="68vw"
@@ -167,8 +167,8 @@ export default function HomePage() {
           {/* Mobile / Tablet Visual (Below Text on Small Screens) */}
           <div className="lg:hidden relative h-64 sm:h-80 w-full border-t-4 border-[#C8922B]">
             <Image
-              src="/images/hero-industrial.jpg"
-              alt="Azotech Alloys Industrial Refinery, Flanges, Elbows, Plates, Fasteners and Seamless Pipes"
+              src="/images/hero-engineer.jpg"
+              alt="Azotech Alloys Industrial Engineering, Refinery and Process Equipment Solutions"
               fill
               priority
               sizes="100vw"
@@ -194,10 +194,10 @@ export default function HomePage() {
                       <Icon className="h-5 w-5 text-[#C8922B]" />
                     </div>
                     <div className="min-w-0">
-                      <p className="text-sm font-extrabold text-[#0F2B4D] truncate">
+                      <p className="text-sm font-extrabold text-[#0F2B4D] leading-tight">
                         {pillar.title}
                       </p>
-                      <p className="text-xs font-medium text-[#64748B] truncate">
+                      <p className="text-xs font-medium text-[#64748B] truncate mt-0.5">
                         {pillar.subtitle}
                       </p>
                     </div>
