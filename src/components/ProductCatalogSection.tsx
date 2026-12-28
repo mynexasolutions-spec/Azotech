@@ -32,14 +32,18 @@ export function ProductCatalogSection({
               href={`/products/${product.slug}`}
               className="group rounded-2xl bg-white border border-[#E2E8F0] shadow-[0_6px_18px_rgba(15,43,77,0.06)] hover:border-[#D4A02D] hover:shadow-[0_14px_28px_rgba(15,43,77,0.11)] hover:-translate-y-1 transition-all duration-200 overflow-hidden flex flex-col justify-between"
             >
-              {/* Clean Studio Photo */}
-              <div className="relative h-28 sm:h-32 w-full bg-white px-3 pt-3 pb-1 flex items-center justify-center">
+              {/* Actual or Studio Photo */}
+              <div className="relative h-32 sm:h-36 w-full bg-white overflow-hidden flex items-center justify-center">
                 <Image
                   src={product.image}
                   alt={displayTitle}
                   fill
                   sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 17vw"
-                  className="object-contain p-2 transition-transform duration-300 group-hover:scale-105"
+                  className={
+                    product.imageFit === "cover"
+                      ? "object-cover transition-transform duration-300 group-hover:scale-105"
+                      : "object-contain p-2.5 transition-transform duration-300 group-hover:scale-105"
+                  }
                 />
               </div>
 
@@ -139,14 +143,18 @@ export function ProductCatalogSection({
               href={`/products/${product.slug}`}
               className="group steel-card rounded-2xl overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-1"
             >
-              {/* Clean White Studio Image Area */}
-              <div className="relative h-48 w-full bg-white border-b border-[#EEF2F7] overflow-hidden flex items-center justify-center p-3">
+              {/* Product Photo Area */}
+              <div className="relative h-48 w-full bg-white border-b border-[#EEF2F7] overflow-hidden flex items-center justify-center">
                 <Image
                   src={product.image}
                   alt={product.name}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                  className="object-contain p-2 transition-transform duration-300 group-hover:scale-105"
+                  className={
+                    product.imageFit === "cover"
+                      ? "object-cover transition-transform duration-300 group-hover:scale-105"
+                      : "object-contain p-3 transition-transform duration-300 group-hover:scale-105"
+                  }
                 />
               </div>
 

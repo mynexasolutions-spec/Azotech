@@ -3,6 +3,11 @@ export interface ProductSpecRow {
   specifications: string;
 }
 
+export interface ProductGalleryPhoto {
+  src: string;
+  caption: string;
+}
+
 export interface ProductItem {
   id: number;
   slug: string;
@@ -15,8 +20,10 @@ export interface ProductItem {
   summary: string;
   description: string;
   image: string;
+  imageFit?: "cover" | "contain";
   secondaryImage?: string;
   secondaryImageCaption?: string;
+  gallery?: ProductGalleryPhoto[];
   keywords: string[];
   highlights: string[];
   specs: ProductSpecRow[];
@@ -45,7 +52,24 @@ export const PRODUCTS: ProductItem[] = [
       "Hot-rolled & cold-rolled plates, chequered plates, and slit coils across stainless steel, nickel superalloys, duplex, and titanium.",
     description:
       "Azotech India Pvt. Ltd. stocks and supplies precision-finished industrial plates, sheets, strips, and coils in standard stainless grades as well as high-performance nickel alloys and reactive metals. Engineered for pressure vessels, heat exchangers, structural fabrication, and corrosive chemical equipment, every plate and coil is supplied with full heat-number traceability, ultrasonic testing (UT) where specified, and EN 10204 3.1/3.2 certification.",
-    image: "/images/products/plates-coils.jpg",
+    image: "/images/dispatch/plates-crane-warehouse.jpg",
+    imageFit: "cover",
+    secondaryImage: "/images/dispatch/ut-plate-testing.jpg",
+    secondaryImageCaption: "Live Ultrasonic Testing (UT) on heavy boiler & structural steel plates",
+    gallery: [
+      {
+        src: "/images/dispatch/plates-crane-warehouse.jpg",
+        caption: "Overhead crane hoisting stainless & alloy plates beside coils in Mumbai warehouse",
+      },
+      {
+        src: "/images/dispatch/ut-plate-testing.jpg",
+        caption: "Ultrasonic lamination & internal soundness inspection (EN 10160 S3E1)",
+      },
+      {
+        src: "/images/dispatch/ispm15-pallet-plates.jpg",
+        caption: "Stacked plates staged alongside steel-strapped ISPM-15 export pallet",
+      },
+    ],
     keywords: [
       "Stainless steel plates supplier India",
       "Inconel 625 plates & sheets",
@@ -96,8 +120,23 @@ export const PRODUCTS: ProductItem[] = [
     description:
       "We supply seamless, ERW, and EFW industrial pipes alongside precision condenser, boiler, and U-bend heat exchanger tubes. Available in Stainless Steel, Copper-Nickel (90/10 & 70/30), Brass, Duplex/Super Duplex, Inconel, Monel, Hastelloy, and Titanium, our tubular products undergo rigorous hydrostatic, eddy-current, and dimensional inspections—ensuring zero-defect performance in high-pressure process lines.",
     image: "/images/products/pipes-tubes.jpg",
-    secondaryImage: "/images/qc-inspection.jpg",
-    secondaryImageCaption: "Precision OD & dimensional inspection in Azotech stockyard",
+    imageFit: "cover",
+    secondaryImage: "/images/dispatch/pmi-ss316-testing.jpg",
+    secondaryImageCaption: "XRF Positive Material Identification (PMI) on SS 316 tubing batch",
+    gallery: [
+      {
+        src: "/images/dispatch/tube-caliper-2409.jpg",
+        caption: "Calibrated 24.09 mm OD digital vernier inspection on seamless tubing",
+      },
+      {
+        src: "/images/dispatch/pmi-ss316-testing.jpg",
+        caption: "Handheld XRF PMI alloy chemistry check (Cr 16.78 / Ni 10.01 / Mo 2.05)",
+      },
+      {
+        src: "/images/dispatch/coated-pipe-export-crate.jpg",
+        caption: "30\" NB epoxy-coated ASTM A672 EFW pipe in export wooden crate",
+      },
+    ],
     keywords: [
       "Seamless stainless steel pipes India",
       "U-bend heat exchanger tubes",
@@ -147,7 +186,44 @@ export const PRODUCTS: ProductItem[] = [
       "ASME B16.5/B16.47 flanges and forged/butt-weld elbows, tees, reducers & couplings engineered for dimensional accuracy.",
     description:
       "Precision-manufactured Flanges and Pipe Fittings engineered for demanding industrial applications, with a strict focus on dimensional accuracy, material integrity, and reliable pressure-boundary performance. We manufacture and stock Weld-Neck, Slip-On, Blind, Socket-Weld, Threaded, Lap-Joint, and Long Weld-Neck flanges alongside seamless/welded butt-weld fittings and high-pressure forged fittings.",
-    image: "/images/products/flanges-fittings.jpg",
+    image: "/images/actual/flanges-stacked-actual.jpg",
+    imageFit: "cover",
+    secondaryImage: "/images/dispatch/hastelloy-c276-flange.jpg",
+    secondaryImageCaption: "Hastelloy C276 (ASTM B564 UNS N10276) 4\" 600# SCH 40S Weld-Neck Flange",
+    gallery: [
+      {
+        src: "/images/actual/flanges-stacked-actual.jpg",
+        caption: "Machined stainless steel RF flanges stacked for dispatch",
+      },
+      {
+        src: "/images/dispatch/hastelloy-c276-flange.jpg",
+        caption: "Hastelloy C276 4\" 600# Weld-Neck Flange with laser heat marking",
+      },
+      {
+        src: "/images/actual/elbows-reducers-stock.jpg",
+        caption: "Butt-weld pipe elbows & concentric reducers warehouse stock",
+      },
+      {
+        src: "/images/actual/tees-stock.jpg",
+        caption: "Precision formed equal & reducing butt-weld tees",
+      },
+      {
+        src: "/images/actual/hot-forged-flanges-1.jpg",
+        caption: "Heavy hot-forged flange rings during forging & heat treatment",
+      },
+      {
+        src: "/images/actual/hot-forged-flanges-2.png",
+        caption: "Hot-forged weld-neck flange blanks straight from the press",
+      },
+      {
+        src: "/images/dispatch/buttweld-fittings-stock.jpg",
+        caption: "Stockyard elbows, tees, reducers, and forged flanges",
+      },
+      {
+        src: "/images/dispatch/alloy-reducer-hand.jpg",
+        caption: "Pickled special alloy concentric reducer fitting",
+      },
+    ],
     keywords: [
       "ASME B16.5 stainless steel flanges",
       "Weld neck flange manufacturer India",
@@ -197,7 +273,32 @@ export const PRODUCTS: ProductItem[] = [
       "Precision metallic & ceramic-wrapped tube-sheet protection ferrules engineered for waste heat boilers, sulfur recovery, and reformers.",
     description:
       "Azotech India Pvt. Ltd. specializes in manufacturing precision-formed and deep-drawn Industrial Ferrules designed to protect heat exchanger tube sheets and tube inlets from extreme thermal shock, high-velocity gas erosion, and sulfidation/oxidation attack. Available in exotic Inconel grades (600, 601, 602CA, 625, 718) as well as SS 310S, SS 304/316, Copper, Brass, and Ceramic Fiber insulated assemblies.",
-    image: "/images/products/industrial-ferrules.jpg",
+    image: "/images/dispatch/hex-flanged-ferrule.jpg",
+    imageFit: "cover",
+    secondaryImage: "/images/dispatch/ferrule-digital-caliper-qc.jpg",
+    secondaryImageCaption: "88.64 mm digital caliper dimensional verification on welded alloy ferrule",
+    gallery: [
+      {
+        src: "/images/dispatch/hex-flanged-ferrule.jpg",
+        caption: "Double-hex flanged Inconel/alloy ferrule assembly",
+      },
+      {
+        src: "/images/dispatch/bellmouth-square-collar-ferrule.jpg",
+        caption: "Flared bell-mouth boiler inlet ferrule with square collar plate",
+      },
+      {
+        src: "/images/dispatch/ferrule-digital-caliper-qc.jpg",
+        caption: "Digital vernier pitch & collar inspection (88.64 mm)",
+      },
+      {
+        src: "/images/dispatch/ferrule-dial-caliper-qc.jpg",
+        caption: "Baker dial caliper overall length verification",
+      },
+      {
+        src: "/images/products/industrial-ferrules.jpg",
+        caption: "Copper, Inconel/alloy, brass, stainless steel, and ceramic ferrules",
+      },
+    ],
     keywords: [
       "Inconel 600 ferrules manufacturer",
       "Inconel 601 waste heat boiler ferrules",
@@ -248,6 +349,7 @@ export const PRODUCTS: ProductItem[] = [
     description:
       "Reliable valve solutions for critical industrial processes and instrumentation applications, engineered for tight shut-off, flow throttling, durability, and zero fugitive emissions. Supplied in cast and forged carbon steel, stainless steel, duplex, and exotic alloy trims per API 600, API 602, API 6D, and fire-safe API 607 standards.",
     image: "/images/products/valves.jpg",
+    imageFit: "contain",
     keywords: [
       "API 600 gate valve supplier",
       "Forged steel globe and check valves",
@@ -297,9 +399,28 @@ export const PRODUCTS: ProductItem[] = [
       "ASME-compliant custom fabricated process skids, piping spools, pressure vessels, heat exchangers, columns, drums & filter pots.",
     description:
       "We deliver custom-engineered, heavy and light fabricated metal components tailored to complex EPC and OEM project specifications. Equipped for precision cutting, rolling, forming, CNC machining, and certified welding (ASME Section IX), we produce skids, pressure vessels, shell-and-tube heat exchangers, distillation columns, drums, filter pots, vessel internals, piping spools, ducts, and structural assemblies. Every fabricated unit undergoes rigorous Non-Destructive Testing (NDT), dimensional verification, and hydro-testing to ensure turnkey readiness for global industrial installations.",
-    image: "/images/products/fabricated-components.jpg",
-    secondaryImage: "/images/export-packaging.jpg",
-    secondaryImageCaption: "Seaworthy export crating & container dispatch",
+    image: "/images/actual/pressure-vessel-actual.jpg",
+    imageFit: "cover",
+    secondaryImage: "/images/actual/heat-exchanger-dispatch.jpg",
+    secondaryImageCaption: "Heavy shell-and-tube heat exchanger loaded on flatbed trailer for dispatch",
+    gallery: [
+      {
+        src: "/images/actual/pressure-vessel-actual.jpg",
+        caption: "Custom fabricated stainless steel horizontal pressure vessel on saddle supports",
+      },
+      {
+        src: "/images/actual/heat-exchanger-dispatch.jpg",
+        caption: "Industrial shell-and-tube heat exchanger secured for heavy-haul dispatch",
+      },
+      {
+        src: "/images/dispatch/coated-pipe-export-crate.jpg",
+        caption: "30\" NB epoxy-coated ASTM A672 pipe spool in custom export crate",
+      },
+      {
+        src: "/images/products/fabricated-components.jpg",
+        caption: "Modular pressure vessel & heat exchanger process skid",
+      },
+    ],
     keywords: [
       "Custom metal fabrication India",
       "Industrial fabricated components",
@@ -350,7 +471,36 @@ export const PRODUCTS: ProductItem[] = [
       "High-tensile stud bolts, heavy hex nuts, socket screws & PTFE-coated fasteners in alloy steel, SS & superalloys per ASTM & DIN.",
     description:
       "Azotech India Pvt. Ltd. supplies high-tensile industrial fasteners engineered to maintain joint integrity under extreme vibration, thermal expansion, and corrosive exposure. Our catalog includes stud bolts, hex bolts, heavy hex nuts, washers, and anchor bolts manufactured per ASTM A193, A194, A320, and DIN standards. Available in carbon steel, alloy steel, stainless steel, and exotic superalloys with specialized PTFE/Xylan or hot-dip galvanized coatings, our fasteners are built for critical bolting in refineries and offshore platforms.",
-    image: "/images/products/fasteners.jpg",
+    image: "/images/actual/fasteners-collage.jpg",
+    imageFit: "cover",
+    secondaryImage: "/images/actual/full-thread-stud-bolts.jpg",
+    secondaryImageCaption: "Precision full-thread stud bolts with matched heavy hex nuts",
+    gallery: [
+      {
+        src: "/images/actual/fasteners-collage.jpg",
+        caption: "Stud bolts, heavy hex bolts, PTFE blue studs, and machined hex nuts",
+      },
+      {
+        src: "/images/actual/full-thread-stud-bolts.jpg",
+        caption: "ASTM A193 full-thread stud bolts & heavy hex nuts",
+      },
+      {
+        src: "/images/actual/stud-bolts-washers-actual.jpg",
+        caption: "Stud bolts assembled with heavy hex nuts and alloy washers",
+      },
+      {
+        src: "/images/actual/wrapped-bolts-actual.jpg",
+        caption: "Individually poly-wrapped heavy hex bolts ready for crating",
+      },
+      {
+        src: "/images/actual/bolts-wooden-box.jpg",
+        caption: "Export wooden crate packed with heavy bolting & inspection tags",
+      },
+      {
+        src: "/images/dispatch/stud-bolts-sleeved.jpg",
+        caption: "Color-coded protective mesh sleeved stud bolts for global dispatch",
+      },
+    ],
     keywords: [
       "Industrial fasteners manufacturer",
       "ASTM A193 B7 stud bolts",
@@ -402,6 +552,7 @@ export const PRODUCTS: ProductItem[] = [
     description:
       "Our industrial sealing solutions are engineered to eliminate fugitive emissions and prevent flange leakage across high-pressure and high-temperature piping systems. We supply Spiral Wound Gaskets, Ring Type Joints (RTJ), Kammprofile gaskets, and non-asbestos/PTFE/graphite sheet gaskets conforming to ASME B16.20 and B16.21 standards. Designed to handle aggressive chemicals, steam, and thermal cycling, Azotech gaskets provide reliable compression recovery and long-term flange protection.",
     image: "/images/products/industrial-gaskets.jpg",
+    imageFit: "cover",
     keywords: [
       "Spiral wound gaskets manufacturer",
       "RTJ metallic gaskets",
@@ -453,6 +604,7 @@ export const PRODUCTS: ProductItem[] = [
     description:
       "Azotech supplies high-purity welding consumables formulated for crack-free, high-strength metallurgical joints across critical fabrication and repair operations. Our portfolio includes SMAW electrodes, GTAW (TIG) filler wires, GMAW (MIG) solid wires, and SAW flux-cored wires conforming to AWS A5.1, A5.9, A5.11, and A5.14 specifications. Available in carbon steel, stainless steel, duplex, and nickel-base alloys, our consumables deliver smooth arc stability, low spatter, and superior corrosion resistance in the weld zone.",
     image: "/images/products/welding-consumables.jpg",
+    imageFit: "contain",
     keywords: [
       "Welding consumables supplier India",
       "AWS certified welding electrodes",
@@ -504,6 +656,7 @@ export const PRODUCTS: ProductItem[] = [
     description:
       "We offer high-performance refractory materials engineered to provide thermal insulation, abrasion resistance, and lining protection in furnaces, kilns, boilers, and reactors. Our range includes dense and insulating firebricks, burner muffle blocks, low-cement castables, ceramic fiber blankets, boards, modules, and precision V/Y/corrugated refractory anchors capable of withstanding temperatures up to 1,800°C. Azotech's refractory solutions minimize heat loss, boost energy efficiency, and protect steel shells from thermal shock and chemical attack.",
     image: "/images/products/refractory-material.jpg",
+    imageFit: "contain",
     secondaryImage: "/images/products/refractory-anchors.jpg",
     secondaryImageCaption: "Precision SS 310 & Inconel V-Anchors, Y-Anchors & Corrugated Refractory Clips",
     keywords: [
@@ -556,7 +709,20 @@ export const PRODUCTS: ProductItem[] = [
       "Woven, welded & perforated wire mesh, filter discs & knitted demister pads from 2 Mesh to 635 Mesh in SS, Monel & Inconel.",
     description:
       "Azotech India Pvt. Ltd. manufactures and supplies precision woven, welded, and perforated wire mesh engineered for industrial filtration, separation, screening, and safety applications. Produced from stainless steel (304, 316, 310), nickel alloys, brass, and galvanized steel, our wire mesh features uniform aperture accuracy and high tensile strength. Widely utilized in petrochemical catalyst support, demister pads, sieving, and architectural protection, our mesh products are available in custom rolls, discs, and fabricated filter elements.",
-    image: "/images/products/filters-mesh.jpg",
+    image: "/images/dispatch/conical-strainer-filter.jpg",
+    imageFit: "cover",
+    secondaryImage: "/images/products/filters-mesh.jpg",
+    secondaryImageCaption: "Woven wire mesh rolls, perforated sheets, filter discs & demister pads",
+    gallery: [
+      {
+        src: "/images/dispatch/conical-strainer-filter.jpg",
+        caption: "Custom perforated SS 316 conical basket strainer with machined flange rim",
+      },
+      {
+        src: "/images/products/filters-mesh.jpg",
+        caption: "Woven wire mesh rolls, perforated sheets, filter discs & knitted demisters",
+      },
+    ],
     keywords: [
       "Industrial wire mesh manufacturer",
       "Stainless steel woven wire mesh",
@@ -573,7 +739,7 @@ export const PRODUCTS: ProductItem[] = [
     specs: [
       {
         parameter: "Mesh Types",
-        specifications: "Plain/Twill/Dutch Woven Wire Mesh, Welded Wire Mesh, Perforated Sheets, Crimped Mesh, Knitted Wire Mesh (Demisters)",
+        specifications: "Plain/Twill/Dutch Woven Wire Mesh, Welded Wire Mesh, Perforated Sheets, Crimped Mesh, Knitted Wire Mesh (Demisters), Conical Basket Strainers",
       },
       {
         parameter: "Material Grades",
@@ -607,7 +773,20 @@ export const PRODUCTS: ProductItem[] = [
       "Axial/lateral/angular metallic expansion joints, flue-gas dampers & spring hanger supports per EJMA & MSS SP-58.",
     description:
       "We engineer dynamic piping and ducting accessories—including metallic and non-metallic expansion bellows, industrial dampers, and variable/constant spring hangers—to absorb thermal movement, vibration, and mechanical loads. Manufactured per EJMA standards, our expansion joints and spring supports protect sensitive rotating equipment and piping networks from structural stress. Ideal for power plants, refineries, and HVAC/flue-gas systems, these components ensure operational stability and extended system longevity.",
-    image: "/images/products/expansion-bellows.jpg",
+    image: "/images/actual/spring-support-actual.jpg",
+    imageFit: "cover",
+    secondaryImage: "/images/products/expansion-bellows.jpg",
+    secondaryImageCaption: "Metallic Expansion Bellows, Flue-Gas Dampers & Variable Spring Hangers",
+    gallery: [
+      {
+        src: "/images/actual/spring-support-actual.jpg",
+        caption: "Calibrated Variable Spring Hanger Support with travel indicator scale (0–80 mm)",
+      },
+      {
+        src: "/images/products/expansion-bellows.jpg",
+        caption: "EJMA Metallic & Fabric Expansion Bellows Assemblies",
+      },
+    ],
     keywords: [
       "Metallic expansion bellows manufacturer",
       "EJMA expansion joints",

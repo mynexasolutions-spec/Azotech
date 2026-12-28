@@ -52,7 +52,7 @@ export default function IndustriesPage() {
         <div className="relative lg:min-h-[380px] flex flex-col lg:flex-row items-stretch">
           <div className="hidden lg:block absolute inset-y-0 right-0 w-[58%] bg-[#EDF2F7]">
             <Image
-              src="/images/hero-industrial.jpg"
+              src="/images/actual/industries-banner.jpg"
               alt="Industries Served by Azotech Alloys"
               fill
               priority
@@ -131,7 +131,7 @@ export default function IndustriesPage() {
 
           <div className="lg:hidden relative h-52 sm:h-64 w-full border-t-4 border-[#C8922B]">
             <Image
-              src="/images/hero-industrial.jpg"
+              src="/images/actual/industries-banner.jpg"
               alt="Industries Served by Azotech Alloys"
               fill
               priority

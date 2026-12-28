@@ -18,11 +18,12 @@ import {
 import { COMPANY } from "@/data/company";
 import { QuickRfqForm } from "@/components/QuickRfqForm";
 import { ContactFaqSection } from "@/components/ContactFaqSection";
+import { LogisticsSupplyChainSection } from "@/components/LogisticsSupplyChainSection";
 
 export const metadata: Metadata = {
   title: "Send Enquiry & Request for Quotation (RFQ)",
   description:
-    "Send your industrial material or fabrication enquiry to Azotech India Pvt. Ltd. (AZOTECH ALLOYS) at +91 97736 73286, sales@azotech.in, or azotech13@gmail.com.",
+    "Send your industrial material or fabrication enquiry to Azotech India Pvt. Ltd. (AZOTECH ALLOYS) at +91 77380 73115, sales@azotech.in, or azotech13@gmail.com.",
 };
 
 export default function ContactPage() {
@@ -361,8 +362,11 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* 4. FREQUENTLY ASKED PROCUREMENT & TECHNICAL QUESTIONS */}
-      <section className="py-14 lg:py-16 bg-[#F6F8FC] border-b border-[#DBE3EE]">
+      {/* 4. AZOTECH LOGISTICS & SUPPLY CHAIN (SAUDI ARABIA & GLOBAL) */}
+      <LogisticsSupplyChainSection />
+
+      {/* 5. FREQUENTLY ASKED PROCUREMENT & TECHNICAL QUESTIONS */}
+      <section className="py-14 lg:py-16 bg-white border-b border-[#DBE3EE]">
         <div className="mx-auto max-w-[1360px] px-6 sm:px-10 lg:px-14 xl:px-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-4 space-y-4">
@@ -396,8 +400,8 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* 5. URGENT SHUTDOWN & DIRECT ASSISTANCE BANNER */}
-      <section className="py-12 bg-white">
+      {/* 6. URGENT SHUTDOWN & DIRECT ASSISTANCE BANNER */}
+      <section className="py-12 bg-[#F6F8FC]">
         <div className="mx-auto max-w-[1360px] px-6 sm:px-10 lg:px-14 xl:px-16">
           <div className="rounded-3xl bg-gradient-to-r from-[#0B2244] via-[#0F2B4D] to-[#0B2244] text-white p-8 sm:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 shadow-[0_14px_38px_rgba(11,34,68,0.16)]">
             <div className="space-y-2 max-w-2xl">

@@ -9,6 +9,7 @@ import {
   FileCheck2,
   Phone,
   Tag,
+  Camera,
 } from "lucide-react";
 import { PRODUCTS, getProductBySlug } from "@/data/products";
 import { COMPANY } from "@/data/company";
@@ -79,7 +80,7 @@ export default async function ProductDetailPage({
                     fill
                     priority
                     sizes="(max-width: 1024px) 100vw, 42vw"
-                    className="object-contain p-2"
+                    className={product.imageFit === "cover" ? "object-cover" : "object-contain p-2"}
                   />
                 </div>
               </div>
@@ -92,7 +93,7 @@ export default async function ProductDetailPage({
                       alt={product.secondaryImageCaption || product.name}
                       fill
                       sizes="(max-width: 1024px) 100vw, 42vw"
-                      className="object-contain p-1"
+                      className={product.imageFit === "cover" ? "object-cover" : "object-contain p-1"}
                     />
                   </div>
                   {product.secondaryImageCaption && (
@@ -244,6 +245,55 @@ export default async function ProductDetailPage({
         </div>
       </section>
 
+      {/* Actual Shop-Floor & Dispatch Photo Gallery */}
+      {product.gallery && product.gallery.length > 0 && (
+        <section className="py-12 lg:py-14 bg-[#F6F8FC] border-t border-[#DBE3EE]">
+          <div className="mx-auto max-w-[1360px] px-6 sm:px-10 lg:px-14 xl:px-16 space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+              <div className="space-y-1.5">
+                <div className="inline-flex items-center gap-2 text-xs font-bold tracking-wide text-[#0F2B4D]">
+                  <Camera className="h-4 w-4 text-[#C8922B]" />
+                  <span>Shop-Floor &amp; Warehouse Proof</span>
+                </div>
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F2B4D]">
+                  Actual {product.shortName} Stock &amp; Dispatch Photos
+                </h2>
+              </div>
+              <Link
+                href="/dispatch"
+                className="text-xs sm:text-sm font-extrabold text-[#B8821D] hover:text-[#0F2B4D] transition-colors"
+              >
+                View All Mumbai Warehouse Dispatches
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {product.gallery.map((photo) => (
+                <div
+                  key={photo.src}
+                  className="steel-card rounded-2xl overflow-hidden flex flex-col bg-white"
+                >
+                  <div className="relative h-56 w-full bg-[#EEF2F7] overflow-hidden border-b border-[#DBE3EE]">
+                    <Image
+                      src={photo.src}
+                      alt={photo.caption}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover"
+                    />
+                  </div>
+                  <div className="p-4">
+                    <p className="text-xs sm:text-sm font-bold text-[#0F2B4D] leading-snug">
+                      {photo.caption}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* Product-Specific RFQ Form */}
       <section id="product-rfq" className="py-14 bg-[#F6F8FC] border-y border-[#DBE3EE]">
         <div className="mx-auto max-w-5xl px-6 sm:px-10 lg:px-14 xl:px-16 space-y-6">
@@ -283,13 +333,17 @@ export default async function ProductDetailPage({
                 href={`/products/${rel.slug}`}
                 className="group steel-card rounded-2xl overflow-hidden flex flex-col"
               >
-                <div className="relative h-36 bg-white border-b border-[#EEF2F7]">
+                <div className="relative h-36 bg-white border-b border-[#EEF2F7] overflow-hidden">
                   <Image
                     src={rel.image}
                     alt={rel.name}
                     fill
                     sizes="(max-width: 640px) 100vw, 25vw"
-                    className="object-contain p-2 group-hover:scale-105 transition-transform"
+                    className={
+                      rel.imageFit === "cover"
+                        ? "object-cover group-hover:scale-105 transition-transform"
+                        : "object-contain p-2 group-hover:scale-105 transition-transform"
+                    }
                   />
                 </div>
                 <div className="p-4 flex items-center justify-between">

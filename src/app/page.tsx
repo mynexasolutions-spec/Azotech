@@ -31,6 +31,8 @@ import {
 import { COMPANY } from "@/data/company";
 import { ProductCatalogSection } from "@/components/ProductCatalogSection";
 import { IndustryTileVisual } from "@/components/IndustryTileVisual";
+import { DispatchGallerySection } from "@/components/DispatchGallerySection";
+import { LogisticsSupplyChainSection } from "@/components/LogisticsSupplyChainSection";
 import { BannerRfqForm } from "@/components/BannerRfqForm";
 
 const PILLAR_ICONS = [Factory, Boxes, Globe2, Wrench, Compass];
@@ -671,7 +673,41 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 9. WELDER SPECIFICATION-TO-SOLUTION RFQ BANNER */}
+      {/* 9. OUR ACTUAL DISPATCHES FROM MUMBAI WAREHOUSE TO GLOBAL CLIENTS */}
+      <section id="dispatch" className="py-14 lg:py-16 bg-white border-b border-[#DBE3EE]">
+        <div className="mx-auto max-w-[1360px] px-6 sm:px-10 lg:px-14 xl:px-16 space-y-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="space-y-1.5">
+              <div className="inline-flex items-center gap-2 text-xs font-bold tracking-wide text-[#0F2B4D]">
+                <span className="h-[3px] w-6 rounded-full bg-[#C8922B]" />
+                <span>Mumbai Warehouse &amp; Global Export Proof</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F2B4D]">
+                Our Actual Dispatches from Mumbai Warehouse to Global Clients
+              </h2>
+            </div>
+            <div className="flex flex-col md:items-end gap-2">
+              <p className="text-xs sm:text-sm text-[#475569] max-w-md md:text-right leading-relaxed">
+                Real workshop fabrication, calibrated dimensional QC inspections, and seaworthy
+                Mumbai warehouse dispatches shipped to global EPC clients.
+              </p>
+              <Link
+                href="/dispatch"
+                className="text-xs font-extrabold text-[#B8821D] hover:text-[#0F2B4D] transition-colors"
+              >
+                Open Dedicated Dispatch Showcase
+              </Link>
+            </div>
+          </div>
+
+          <DispatchGallerySection initialLimit={4} />
+        </div>
+      </section>
+
+      {/* 10. AZOTECH LOGISTICS & SUPPLY CHAIN */}
+      <LogisticsSupplyChainSection />
+
+      {/* 11. WELDER SPECIFICATION-TO-SOLUTION RFQ BANNER */}
       <section className="relative overflow-hidden bg-[#061A3A] text-white border-t border-[#163663]">
         <Image
           src="/images/welder-rfq-bg.jpg"

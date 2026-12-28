@@ -44,8 +44,8 @@ export const COMPANY = {
     },
   ],
   contact: {
-    phone: "+91 97736 73286",
-    phoneHref: "tel:+919773673286",
+    phone: "+91 77380 73115",
+    phoneHref: "tel:+917738073115",
     primaryEmail: "sales@azotech.in",
     secondaryEmail: "azotech13@gmail.com",
     address: "Address will be updated soon (Pan-India & Global Export Operations)",

@@ -29,12 +29,13 @@ export function Header() {
   const isMaterials = pathname.startsWith("/materials");
   const isCapabilities = pathname.startsWith("/capabilities");
   const isIndustries = pathname.startsWith("/industries");
+  const isDispatch = pathname.startsWith("/dispatch");
   const isContact = pathname.startsWith("/contact");
 
   const navLinkClass = (active: boolean) =>
     active
-      ? "inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full text-sm font-bold text-[#0F2B4D] bg-gradient-to-r from-[#F4D06F] via-[#E1AD3B] to-[#C8922B] shadow-[0_3px_10px_rgba(200,146,43,0.28)] transition-all whitespace-nowrap"
-      : "inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-sm font-semibold text-[#0F2B4D] hover:bg-[#F2F6FB] hover:text-[#B8821D] transition-colors whitespace-nowrap";
+      ? "inline-flex items-center gap-1 px-2.5 xl:px-3.5 py-1.5 rounded-full text-[13px] xl:text-sm font-bold text-[#0F2B4D] bg-gradient-to-r from-[#F4D06F] via-[#E1AD3B] to-[#C8922B] shadow-[0_3px_10px_rgba(200,146,43,0.28)] transition-all whitespace-nowrap"
+      : "inline-flex items-center gap-1 px-2 xl:px-3 py-1.5 rounded-full text-[13px] xl:text-sm font-semibold text-[#0F2B4D] hover:bg-[#F2F6FB] hover:text-[#B8821D] transition-colors whitespace-nowrap";
 
   return (
     <header className="sticky top-0 z-50 bg-white shadow-[0_2px_14px_rgba(15,43,77,0.06)]">
@@ -76,13 +77,13 @@ export function Header() {
 
       {/* Crisp White Main Navigation Row */}
       <div className="bg-white border-b border-[#DBE3EE]">
-        <div className="mx-auto max-w-[1360px] px-6 sm:px-10 lg:px-14 xl:px-16 h-[70px] flex items-center justify-between gap-4">
+        <div className="mx-auto max-w-[1360px] px-6 sm:px-10 lg:px-10 xl:px-16 h-[70px] flex items-center justify-between gap-3 xl:gap-4">
           <Link href="/" className="shrink-0 focus:outline-none">
             <AzotechLogo variant="full" />
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden lg:flex items-center gap-1" aria-label="Primary Navigation">
+          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1" aria-label="Primary Navigation">
             <Link href="/" className={navLinkClass(isHome)}>
               Home
             </Link>
@@ -213,6 +214,7 @@ export function Header() {
                       { label: "CNC Machining & ASME Welding", href: "/capabilities#machining-welding" },
                       { label: "NDT, PMI & EN 10204 3.1/3.2 QA", href: "/capabilities#ndt-qa" },
                       { label: "Seaworthy Export Packaging", href: "/capabilities#export-packaging" },
+                      { label: "Actual Dispatch Gallery", href: "/dispatch" },
                     ].map((sub) => (
                       <Link
                         key={sub.label}
@@ -230,6 +232,14 @@ export function Header() {
 
             <Link href="/industries" className={navLinkClass(isIndustries)}>
               Industries
+            </Link>
+
+            <Link
+              href="/dispatch"
+              title="Our Actual Dispatches from Mumbai Warehouse to Global Clients"
+              className={navLinkClass(isDispatch)}
+            >
+              Dispatches
             </Link>
 
             <Link href="/contact" className={navLinkClass(isContact)}>
@@ -268,6 +278,7 @@ export function Header() {
             { label: "Speciality Materials", href: "/materials", active: isMaterials },
             { label: "Capabilities & QA", href: "/capabilities", active: isCapabilities },
             { label: "Industries We Serve", href: "/industries", active: isIndustries },
+            { label: "Global Dispatches (Mumbai Warehouse)", href: "/dispatch", active: isDispatch },
             { label: "Contact", href: "/contact", active: isContact },
           ].map((item) => (
             <Link
@@ -291,6 +302,7 @@ export function Header() {
               { label: "CNC & ASME Welding", href: "/capabilities#machining-welding" },
               { label: "NDT, PMI & MTC QA", href: "/capabilities#ndt-qa" },
               { label: "Export Packaging", href: "/capabilities#export-packaging" },
+              { label: "Actual Dispatch Gallery", href: "/dispatch" },
             ].map((sub) => (
               <Link
                 key={sub.href}

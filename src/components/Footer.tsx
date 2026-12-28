@@ -54,6 +54,7 @@ export function Footer() {
                 { label: "Products", href: "/products" },
                 { label: "Materials", href: "/materials" },
                 { label: "Capabilities", href: "/capabilities" },
+                { label: "Actual Dispatch", href: "/dispatch" },
                 { label: "Industries", href: "/industries" },
                 { label: "Contact", href: "/contact" },
               ].map((link) => (
